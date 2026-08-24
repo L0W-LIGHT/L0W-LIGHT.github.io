@@ -1,0 +1,14 @@
+# Node
+node_modules/
+
+# Build output
+dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Temp scripts used during setup (not part of the site)
+repos_dump.py
+fetch_node.py
