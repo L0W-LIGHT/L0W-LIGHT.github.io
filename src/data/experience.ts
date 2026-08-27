@@ -28,14 +28,13 @@ export const experience: ExperienceItem[] = [
     ],
   },
   {
-    role: "Data Analytics Intern",
+    role: "Software Developer Intern (Remote)",
     company: "Interstek Systems",
     period: "Dec 2022 — Mar 2023",
     summary:
-      "Built Python data-processing pipelines to preprocess datasets, automate analysis and generate analytics dashboards.",
+      "Built RESTful API endpoints and performance-aware database-backed web interfaces using JavaScript and SQL.",
     points: [
-      "Python data-processing pipelines using Pandas and Matplotlib.",
-      "Automated analysis workflows and dashboard generation.",
+      "API development and database tuning: built RESTful API endpoints and web interfaces using JavaScript and SQL, while refactoring relational database queries and adding targeted indexes to improve page-load responsiveness and reduce reporting-endpoint latency.",
     ],
   },
 ];

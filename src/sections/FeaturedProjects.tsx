@@ -1,23 +1,36 @@
 import { featuredProjects } from "../data/projects";
-import { ProjectCard } from "../components/ProjectCard";
+import { FeaturedCard } from "../components/FeaturedCard";
 import { Reveal } from "../components/Reveal";
 
 export function FeaturedProjects() {
+  const [lead, ...rest] = featuredProjects;
   return (
     <section id="projects" className="section">
       <div className="container">
-        <span className="eyebrow">Featured Projects</span>
-        <h2 className="section-title">Selected work</h2>
-        <p className="section-note">
-          Backend, distributed-systems and automation engineering.
-        </p>
-        <div className="cards">
-          {featuredProjects.map((p, i) => (
-            <Reveal key={p.id} delay={i * 90}>
-              <ProjectCard project={p} />
-            </Reveal>
-          ))}
+        <div className="section-head">
+          <span className="eyebrow">Featured Projects</span>
+          <h2 className="section-title">Selected work</h2>
+          <p className="section-note">
+            Backend, distributed systems and automation — the projects that
+            show how I think about systems.
+          </p>
         </div>
+
+        {lead && (
+          <Reveal>
+            <FeaturedCard project={lead} index={0} lead />
+          </Reveal>
+        )}
+
+        {rest.length > 0 && (
+          <div className="featured-grid">
+            {rest.map((p, i) => (
+              <Reveal key={p.id} delay={80}>
+                <FeaturedCard project={p} index={i + 1} />
+              </Reveal>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

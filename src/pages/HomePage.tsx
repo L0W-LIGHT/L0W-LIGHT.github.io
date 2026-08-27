@@ -23,8 +23,8 @@ export function HomePage() {
     <main>
       <Hero />
       <Experience />
-      <FeaturedProjects />
       <CurrentlyBuildingSec />
+      <FeaturedProjects />
       <OtherProjects />
       <HackathonsSec />
       <TechStack />

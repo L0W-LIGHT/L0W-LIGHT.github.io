@@ -2,8 +2,10 @@ export function About() {
   return (
     <section id="about" className="section">
       <div className="container">
-        <span className="eyebrow">About</span>
-        <h2 className="section-title">The layer between apps and how they run</h2>
+        <div className="section-head">
+          <span className="eyebrow">About</span>
+          <h2 className="section-title">The layer between apps and their infrastructure</h2>
+        </div>
         <p className="about-copy">
           I'm a software engineer interested in the layer where applications
           meet infrastructure — backend systems, cloud platforms, automation,

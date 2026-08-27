@@ -6,8 +6,8 @@ import { Icon } from "./Icon";
 
 const SECTIONS = [
   { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
   { id: "currently-building", label: "Currently Building" },
+  { id: "projects", label: "Projects" },
   { id: "hackathons", label: "Hackathons" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },

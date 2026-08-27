@@ -4,8 +4,10 @@ export function Experience() {
   return (
     <section id="experience" className="section">
       <div className="container">
-        <span className="eyebrow">Experience</span>
-        <h2 className="section-title">Where I've worked</h2>
+        <div className="section-head">
+          <span className="eyebrow">Experience</span>
+          <h2 className="section-title">Where I've worked</h2>
+        </div>
         <div className="timeline">
           {experience.map((e) => (
             <div className="exp-item" key={e.company}>

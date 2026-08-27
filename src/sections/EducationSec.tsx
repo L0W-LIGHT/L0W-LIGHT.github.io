@@ -4,8 +4,10 @@ export function EducationSec() {
   return (
     <section id="education" className="section">
       <div className="container">
-        <span className="eyebrow">Education</span>
-        <h2 className="section-title">Background</h2>
+        <div className="section-head">
+          <span className="eyebrow">Education</span>
+          <h2 className="section-title">Background</h2>
+        </div>
         {education.map((e) => (
           <div className="edu-item" key={e.degree}>
             <div>
