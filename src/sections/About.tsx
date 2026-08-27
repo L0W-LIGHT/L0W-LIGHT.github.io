@@ -10,11 +10,21 @@ export function About() {
           networking and reliability.
         </p>
         <p className="about-copy">
-          I enjoy building systems that make the engineering problem visible:
-          queues that have to handle failure, infrastructure that has to remain
-          reproducible, services that need observability, and automation that
-          removes repetitive work.
+          Most of my projects start with a question or a problem I want to
+          understand rather than a technology I want to showcase. I enjoy
+          building things, figuring out why they break, and understanding what
+          happens underneath.
         </p>
+
+        <div className="likes">
+          <div className="likes-title">What I like building</div>
+          <ul className="likes-list">
+            <li>Backend systems that handle work asynchronously</li>
+            <li>Infrastructure that can be reproduced instead of manually configured</li>
+            <li>Automation that removes repetitive operational work</li>
+            <li>Networking and distributed-system experiments</li>
+          </ul>
+        </div>
       </div>
     </section>
   );

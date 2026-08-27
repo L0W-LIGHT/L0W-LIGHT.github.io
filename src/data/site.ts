@@ -2,6 +2,7 @@ export interface SiteInfo {
   name: string;
   headline: string;
   tagline: string;
+  note: string;
   techLine: string;
   github: string;
   linkedin: string;
@@ -12,9 +13,10 @@ export interface SiteInfo {
 
 export const site: SiteInfo = {
   name: "Nikhil Singh",
-  headline: "Software Engineer · DevOps & Backend",
+  headline: "Portfolio",
   tagline:
-    "Building backend systems, automating infrastructure, and exploring reliable ways to operate software.",
+    "Software engineer interested in backend systems, infrastructure, automation, and building things that work in the real world.",
+  note: "I like building things, figuring out why they break, and understanding what happens underneath.",
   techLine: "Go · Python · AWS · Docker · Kubernetes · Terraform",
   github: "https://github.com/L0W-LIGHT",
   linkedin: "https://www.linkedin.com/in/nikhil-singh-52a20221b",

@@ -436,6 +436,49 @@ button {
   );
 }
 
+/* ============ Hero identity & profile picture ============ */
+.hero-grid {
+  display: flex;
+  flex-direction: column;
+}
+.hero-pfp {
+  flex: none;
+  margin: 0 0 1.5rem;
+}
+.hero-pfp img {
+  width: clamp(90px, 22vw, 120px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.02), 0 14px 36px rgba(0, 0, 0, 0.4);
+}
+.hero-note {
+  margin-top: 0.85rem;
+  font-size: 0.96rem;
+  color: var(--text-faint);
+  max-width: 600px;
+}
+@media (min-width: 700px) {
+  .hero-grid {
+    flex-direction: row-reverse;
+    align-items: flex-start;
+    gap: clamp(2rem, 6vw, 4.5rem);
+  }
+  .hero-copy {
+    flex: 1;
+    min-width: 0;
+  }
+  .hero-pfp {
+    margin: 0.35rem 0 0;
+  }
+  .hero-pfp img {
+    width: clamp(120px, 15vw, 150px);
+  }
+}
+
 /* ============ Project cards ============ */
 .cards {
   display: grid;
@@ -528,29 +571,30 @@ button {
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: clamp(1.1rem, 3vw, 1.6rem);
+  padding: clamp(1rem, 2.5vw, 1.4rem);
+  max-width: 780px;
 }
 .arch-label {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-faint);
-  margin-bottom: 1.1rem;
+  margin-bottom: 0.8rem;
 }
 .arch-step {
   background: var(--bg-elev);
   border: 1px solid var(--accent-border);
   border-radius: var(--radius-s);
-  padding: 0.72rem 1rem;
-  font-size: 0.96rem;
+  padding: 0.58rem 0.9rem;
+  font-size: 0.92rem;
   font-weight: 500;
   color: var(--text);
 }
 .arch-step-detail {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   color: var(--text-faint);
   margin-top: 0.15rem;
 }
@@ -560,11 +604,11 @@ button {
   align-items: center;
   color: var(--text-faint);
   font-size: 0.7rem;
-  padding: 0.25rem 0;
+  padding: 0.18rem 0;
 }
 .arch-arrow::before {
   content: "↓";
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   margin-right: 0.4rem;
 }
 
@@ -1205,6 +1249,26 @@ footer {
   margin-bottom: 0;
 }
 
+@media (min-width: 760px) {
+  .arch-flow {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.3rem;
+    row-gap: 0.5rem;
+  }
+  .arch-step {
+    flex: 0 1 auto;
+  }
+  .arch-arrow {
+    padding: 0 0.15rem;
+  }
+  .arch-arrow::before {
+    content: "→";
+    margin-right: 0;
+  }
+}
+
 /* ============ Detail-page helpers ============ */
 .prose-text {
   color: var(--text-soft);
@@ -1255,4 +1319,65 @@ footer {
 }
 .tag-row {
   row-gap: 0.55rem;
+}
+
+/* ============ Project page: vertical rhythm ============ */
+.project-page .section {
+  padding: clamp(2rem, 4.5vw, 3.4rem) 0;
+}
+.project-page .benchmark {
+  max-width: 760px;
+  padding: 1.1rem 1.25rem;
+}
+
+/* ============ Currently building: central question ============ */
+.build-question {
+  margin: 1.5rem 0 1.2rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent);
+  font-size: clamp(1.05rem, 2.2vw, 1.2rem);
+  line-height: 1.5;
+  color: var(--text);
+  max-width: 640px;
+}
+
+/* ============ What I like building (About) ============ */
+.likes {
+  margin-top: 2rem;
+}
+.likes-title {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+  margin-bottom: 0.9rem;
+}
+.likes-list {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: 1fr;
+  max-width: 640px;
+}
+@media (min-width: 700px) {
+  .likes-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.likes-list li {
+  position: relative;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  padding-left: 1.1rem;
+}
+.likes-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--accent);
 }

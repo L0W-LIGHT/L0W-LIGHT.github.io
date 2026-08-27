@@ -18,6 +18,10 @@ export function CurrentlyBuildingSec() {
           </div>
           <span className="build-kind mono">{cb.kind}</span>
           <p className="prose-text">{cb.shortDescription}</p>
+          <p className="build-question">
+            “Can network telemetry be used not just to observe a system, but to
+            recommend how it should be configured?”
+          </p>
           {cb.description.map((para) => (
             <p className="prose-text" key={para}>
               {para}

@@ -16,7 +16,7 @@ export function ProjectPage() {
       document.title = `${project.title} — ${site.name}`;
     }
     return () => {
-      document.title = `${site.name} — Software Engineer | DevOps & Backend`;
+      document.title = `${site.name} — Portfolio`;
     };
   }, [project]);
 

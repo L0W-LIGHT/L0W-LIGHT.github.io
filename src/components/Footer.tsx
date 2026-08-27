@@ -21,7 +21,7 @@ export function Footer() {
           </a>
         </nav>
         <div className="footer-copy">
-          © 2026 {site.name} · Software Engineer · DevOps &amp; Backend
+          © 2026 {site.name} · Software Engineer
         </div>
       </div>
     </footer>
