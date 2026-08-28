@@ -12,5 +12,4 @@ export const education: EducationItem[] = [
 export const certifications: Certification[] = [
   { name: "Cisco Networking Basics" },
   { name: "NVIDIA Deep Learning Fundamentals" },
-  { name: "Python Development — Udemy" },
 ];
