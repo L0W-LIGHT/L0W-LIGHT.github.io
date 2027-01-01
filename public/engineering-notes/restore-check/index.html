@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restore checks beyond the database | Nikhil Singh</title>
+<style>body{font:16px/1.65 system-ui,sans-serif;color:#1e293b;background:#f8fafc;margin:0}main{max-width:760px;margin:0 auto;padding:48px 24px 64px}h1{font-size:clamp(28px,5vw,42px);line-height:1.15;letter-spacing:-.03em}h2{font-size:21px;margin-top:32px}a{color:#175aa0}pre{overflow:auto;padding:18px;background:#172637;color:#e9f2fc;border-radius:8px;font-size:14px}small{color:#536173}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;border-bottom:1px solid #cbd5e1}strong{color:#9b3028}</style></head>
+<body><main><a href="../../">Nikhil Singh · Portfolio</a>
+<h1>What if a restore succeeds, but the recording is gone?</h1>
+<p>Ukvalley's <a href="https://ukvalley.com/case-studies/televalley-telephony-cost">TeleValley case study</a> describes centralizing call metadata and recordings. The <a href="https://ukvalley.com/careers/devops-engineer">DevOps role</a> mentions testing backup restoration. Those two details made me think about a gap in a restore drill: a database can be perfectly healthy while some of the files it references are missing or wrong.</p>
+<p>For that particular failure, I would add a read-only check between restoring the two stores and marking the recovery successful. This is a small independent experiment, not a claim about an existing defect in TeleValley.</p>
+<h2>One restore point, two checks</h2>
+<ol><li>Restore metadata and object storage into an isolated environment using a consistent recovery point.</li><li>Compare retained recording IDs against the restored inventory. Verify byte size and a previously recorded SHA-256 digest when available.</li><li>Use a trusted retention-policy snapshot to distinguish deliberately excluded objects from missing ones. Flag excluded objects if they were accidentally restored; never retrieve or delete them automatically.</li><li>Fail the recovery gate when any discrepancy remains; log only non-sensitive identifiers and route the report to the restore owner.</li></ol>
+<h2>A small test run</h2>
+<p>Four synthetic metadata records, two restored objects. One object is missing and one contains a single changed byte; the excluded record is correctly absent.</p>
+<table><thead><tr><th>Record</th><th>Expected</th><th>Result</th></tr></thead><tbody><tr><td>call-a</td><td>Present, matching hash</td><td>Pass</td></tr><tr><td>call-b</td><td>Present</td><td><strong>Missing</strong></td></tr><tr><td>call-c</td><td>Matching hash</td><td><strong>Checksum mismatch</strong></td></tr><tr><td>expired</td><td>Excluded</td><td>Correctly absent</td></tr></tbody></table>
+<pre>python restore_check.py --test
+# 9 tests passed
+python restore_check.py
+# status: FAIL; checked: 3; excluded: 1
+# missing object, checksum mismatch
+# exit code: 1</pre>
+<p><a href="restore_check.py">Download the Python example and tests</a> · <a href="https://github.com/L0W-LIGHT/L0W-LIGHT.github.io/tree/main/public/engineering-notes/restore-check">View source on GitHub</a></p>
+<h2>Before using it for real</h2>
+<p>A live implementation would need a version-aware inventory, streamed reads for large objects, a documented consistent recovery point, and authorization to access the isolated restore. If historical checksums do not exist, byte-size checks alone cannot prove integrity. The example uses in-memory strings and does not connect to a database, object store or production environment.</p>
+<small>Portfolio experiment · Synthetic data only · AI-assisted implementation and writing · January 2027</small></main></body></html>
